@@ -1,6 +1,6 @@
 [package]
 name        = "sfv-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "Structured Field Values for HTTP, RFC 9651: the eight data types (Integer, Decimal, String, Token, Byte Sequence, Boolean, Date, Display String), Items with Parameters, Lists with Inner Lists, and Dictionaries, parsed by the algorithms of section 4.2 with their exact failures and serialised in the canonical forms of section 4.1. Decimals are exact, held as thousandths. Checked against the whole httpwg structured-field-tests corpus."
 license     = "Apache-2.0"
 stability   = "experimental"
@@ -19,7 +19,7 @@ category    = "networking"
 tags        = ["structured-fields", "rfc9651", "rfc8941", "http", "headers", "parser", "serializer", "sans-io"]
 repository  = "https://github.com/novolang/sfv-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.23.0"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.
