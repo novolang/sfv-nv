@@ -28,12 +28,6 @@ use sfvtypes
 fn unwritable() -> SfvError []
     SfvError { code: SFV_ERR_UNWRITABLE, at: -1 }
 
-// A lower-case hexadecimal digit.
-fn hex_digit(v: Int) -> Str []
-    if v < 10
-        return str.from_byte('0' + v)
-    str.from_byte('a' + v - 10)
-
 // The digits of a non-negative Int, left-padded with zeros to `width`.
 fn digits(v: Int, width: Int) -> Str []
     str.pad_left(str.from_int(v), width, "0")
@@ -111,7 +105,7 @@ fn percent(s: Str) -> Str []
     for i in 0..str.len(s)
         let b = str.byte_at_or(s, i, 0)
         if b == '%' or b == '"' or b < 0x20 or b > 0x7E
-            out = out + "%" + hex_digit(b / 16) + hex_digit(b % 16)
+            out = out + "%" + str.from_byte(ascii.hex_digit(b / 16, false)) + str.from_byte(ascii.hex_digit(b, false))
         else
             out = out + str.from_byte(b)
     out

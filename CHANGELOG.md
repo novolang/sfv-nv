@@ -5,6 +5,13 @@ All notable changes to sfv-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- `sfvchars.is_lcalpha` is `ascii.is_lower`, `sfvchars.is_string_char` is `ascii.is_print` (the same 0x20 to 0x7E, which also clears two `char-literal` findings of the linter), and the writer's percent escape of a Display String takes the digits from `ascii.hex_digit` in place of a private `hex_digit`.  No signature or answer changed.  The parser's `hex_value` stays: it accepts the lower-case digits only, which RFC 9651 section 4.2.10 requires, and `ascii.hex_value` accepts both cases.
+- The toolchain floor is 0.26.10.
+
 ## 0.1.1
 
 ### Changed

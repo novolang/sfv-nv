@@ -21,7 +21,7 @@ pub fn is_alpha(b: Int) -> Bool []
 
 // A lower-case ASCII letter, `lcalpha` of RFC 9651 section 3.1.2.
 pub fn is_lcalpha(b: Int) -> Bool []
-    b >= 'a' and b <= 'z'
+    ascii.is_lower(b)
 
 // A `tchar` of RFC 9110 section 5.6.2: the bytes a token may be made of
 // besides the colon and the slash that RFC 9651 section 3.3.4 adds.
@@ -50,7 +50,7 @@ pub fn is_token_char(b: Int) -> Bool []
 // A byte a String may carry unescaped or escaped: printable ASCII,
 // `0x20` to `0x7E`.
 pub fn is_string_char(b: Int) -> Bool []
-    b >= 0x20 and b <= 0x7E
+    ascii.is_print(b)
 
 // Whether `s` is a valid key, section 3.1.2: a first byte from
 // `is_key_start` and the rest from `is_key_char`.  The empty string is not
